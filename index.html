@@ -102,6 +102,15 @@
   footer a{color:var(--violet-light);text-decoration:none}
   @media(max-width:600px){header.hero h1{font-size:31px}body{font-size:17px}h2{font-size:24px}
     .facts div{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:none}}
+
+  /* hero image carousel (4 feature posters) */
+  .hero-carousel{max-width:420px;margin:26px auto 6px;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  .hero-carousel img{width:100%;display:block;border-radius:18px;opacity:0;position:absolute;top:0;left:0;transition:opacity .8s ease}
+  .hero-carousel img.active{opacity:1;position:relative}
+  .hero-dots{text-align:center;margin:6px 0 2px}
+  .hero-dots span{display:inline-block;width:8px;height:8px;margin:0 4px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .3s}
+  .hero-dots span.on{background:var(--gold)}
+  @media(max-width:480px){.hero-carousel{max-width:92%}}
 </style>
 </head>
 <body>
@@ -117,6 +126,17 @@
   <div><div class="k">Astrology</div><div class="v">Real transits</div></div>
   <div><div class="k">Numerology</div><div class="v">Life Path</div></div>
   <div><div class="k">Your data</div><div class="v">Stays private</div></div>
+</div>
+
+
+<div class="hero-carousel" id="heroCarousel">
+  <img src="hero-life.png"    alt="Numastra Premium Life Reading" class="active">
+  <img src="hero-yearly.png"  alt="Numastra Premium Yearly Forecast">
+  <img src="hero-weekly.png"  alt="Numastra Premium Weekly Forecast">
+  <img src="hero-daily.png"   alt="Numastra Best Thing and Things to Avoid">
+</div>
+<div class="hero-dots" id="heroDots">
+  <span class="on"></span><span></span><span></span><span></span>
 </div>
 
 <main class="wrap">
@@ -206,6 +226,21 @@ function goToStore(e){
     ? "https://play.google.com/store/apps/details?id=com.app.planmyday"
     : "https://apps.apple.com/us/developer/tejinder-singh/id6771742542";
 }
+</script>
+
+<script>
+(function(){
+  var imgs = document.querySelectorAll('#heroCarousel img');
+  var dots = document.querySelectorAll('#heroDots span');
+  var i = 0;
+  function show(n){
+    i = n;
+    imgs.forEach(function(im,idx){ im.classList.toggle('active', idx===n); });
+    dots.forEach(function(d,idx){ d.classList.toggle('on', idx===n); });
+  }
+  dots.forEach(function(d,idx){ d.addEventListener('click', function(){ show(idx); }); });
+  if (imgs.length) setInterval(function(){ show((i+1)%imgs.length); }, 3500);
+})();
 </script>
 </body>
 </html>
