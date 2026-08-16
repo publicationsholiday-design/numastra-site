@@ -218,13 +218,11 @@
 <script>
 function goToStore(e){
   if(e) e.preventDefault();
-  var ua = navigator.userAgent || "";
-  var android = /Android/.test(ua);
-  // iOS: Apple ID 6786797878 (from App Store Connect).
-  // Android: bundle id com.app.planmyday (update if the Play listing differs).
-  window.location.href = android
-    ? "https://play.google.com/store/apps/details?id=com.app.planmyday"
-    : "https://apps.apple.com/us/developer/tejinder-singh/id6771742542";
+  // Live on Google Play only (iOS not available). Everyone -> Play Store.
+  // When iOS goes live, restore device routing with:
+  //   var android = /Android/.test(navigator.userAgent||"");
+  //   window.location.href = android ? PLAY_URL : "https://apps.apple.com/app/id6786797878";
+  window.location.href = "https://play.google.com/store/apps/details?id=com.app.planmyday";
 }
 </script>
 
